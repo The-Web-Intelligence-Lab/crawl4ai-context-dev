@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "crawl4ai-context-dev"
-version = "0.1.0"
+version = "0.1.1"
 description = "Independent Crawl4AI strategy for Context.dev (keyless and API key)"
 readme = "README.md"
 license = "Apache-2.0"

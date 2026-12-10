@@ -98,6 +98,7 @@ class ScrapeResult:
         self.markdown = markdown
         self.auth_mode = auth_mode
         self.screenshot_data_url: str | None = None
+        self.credits_consumed: int | None = None
         self.status_is_synthetic = True
 
 
@@ -111,7 +112,7 @@ class AsyncContextScraper:
         timeout: float = DEFAULT_TIMEOUT,
         max_retries: int = 2,
         block_private_urls: bool = True,
-        user_agent: str = "crawl4ai-context-dev/0.1.0",
+        user_agent: str = "crawl4ai-context-dev/0.1.1",
         http_client: httpx.AsyncClient | None = None,
     ) -> None:
         if auth_mode not in ("anonymous", "api_key", "auto"):
@@ -206,6 +207,7 @@ class AsyncContextScraper:
             and isinstance(shot.get("data"), str)
         ):
             result.screenshot_data_url = shot["data"]
+        result.credits_consumed = _credits_consumed(data.get("key_metadata"))
         return result
 
     async def aclose(self) -> None:
@@ -254,6 +256,12 @@ def _json_object(response: httpx.Response) -> Mapping[str, Any] | None:
     except Exception:
         return None
     return body if isinstance(body, Mapping) else None
+
+
+def _credits_consumed(value: Any) -> int | None:
+    if isinstance(value, Mapping) and isinstance(value.get("credits_consumed"), int):
+        return value["credits_consumed"]
+    return None
 
 
 def _markdown(value: Any) -> str | None:

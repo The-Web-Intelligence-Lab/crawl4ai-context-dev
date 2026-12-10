@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.1] - 2026-12-10
+### Added
+- `examples/arun_example.py` runs `AsyncWebCrawler.arun` with local CSS extraction.
+- `classify_arun_failure()` distinguishes a swallowed quota error from an empty extraction.
+- Response headers include `x-context-dev-credits-consumed`.
+- Benchmark of four live sites in `docs/BENCHMARK.md`.
+
+### Fixed
+- API error strings include `error_code`. Crawl4AI 0.9.6 catches strategy exceptions and returns `success=False` with empty HTML, so the code has to survive `str(exc)`.
+
 ## [0.1.0] - 2026-12-10
 ### Added
 - `ContextCrawlerStrategy` for `AsyncWebCrawler(crawler_strategy=...)`.

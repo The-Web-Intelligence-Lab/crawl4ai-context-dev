@@ -6,8 +6,13 @@ from types import SimpleNamespace
 import httpx
 import pytest
 import respx
+from crawl4ai import AsyncWebCrawler, CacheMode, CrawlerRunConfig, JsonCssExtractionStrategy
 
-from crawl4ai_context_dev import ContextDevAPIError, ContextDevUnsupportedRequestError
+from crawl4ai_context_dev import (
+    ContextDevAPIError,
+    ContextDevUnsupportedRequestError,
+    classify_arun_failure,
+)
 from crawl4ai_context_dev.strategy import ContextCrawlerStrategy
 
 SCRAPE_URL = "https://api.context.dev/v1/web/scrape"
@@ -76,3 +81,73 @@ async def test_user_agent_is_not_forwarded() -> None:
     assert b"SecretBrowser" not in sent.content
     assert "SecretBrowser" not in sent.headers.get("user-agent", "")
     assert page.response_headers["x-context-dev-user-agent-ignored"] == "true"
+
+
+@pytest.mark.asyncio
+async def test_arun_extracts_quotes_and_reraises_quota_and_js_code() -> None:
+    import json
+
+    html = (
+        "<html><body><p>This rendered catalog has enough visible text to pass Crawl4AI's "
+        "structural anti-bot check, which flags pages under 5 KB with almost no text.</p>"
+        "<div class='quote'><span class='text'>One</span><small class='author'>A</small></div>"
+        "<div class='quote'><span class='text'>Two</span><small class='author'>B</small></div>"
+        "</body></html>"
+    )
+    strategy = ContextCrawlerStrategy(auth_mode="anonymous")
+
+    def _handler(req: httpx.Request) -> httpx.Response:
+        payload = json.loads(req.content)
+        if str(payload["url"]).endswith("/quota"):
+            return httpx.Response(
+                429,
+                json={"error_code": "KEYLESS_LIMIT_REACHED", "message": "quota", "request_id": "req-q"},
+            )
+        return httpx.Response(
+            200,
+            json={
+                "url": payload["url"],
+                "request_id": "req-ok",
+                "html": {"success": True, "data": html},
+                "key_metadata": {"credits_consumed": 1},
+                "screenshot": {"success": True, "data": "data:image/png;base64,aaaa"},
+            },
+        )
+
+    schema = {
+        "name": "Quotes",
+        "baseSelector": "div.quote",
+        "fields": [
+            {"name": "text", "selector": "span.text", "type": "text"},
+            {"name": "author", "selector": "small.author", "type": "text"},
+        ],
+    }
+    config = CrawlerRunConfig(
+        cache_mode=CacheMode.BYPASS,
+        extraction_strategy=JsonCssExtractionStrategy(schema),
+        screenshot=True,
+        verbose=False,
+    )
+    with respx.mock:
+        route = respx.post(SCRAPE_URL).mock(side_effect=_handler)
+        async with AsyncWebCrawler(crawler_strategy=strategy, verbose=False) as crawler:
+            result = await crawler.arun("https://quotes.example/js", config=config)
+            quota = await crawler.arun(
+                "https://quotes.example/quota",
+                config=CrawlerRunConfig(cache_mode=CacheMode.BYPASS, verbose=False),
+            )
+            refused = await crawler.arun(
+                "https://quotes.example/js",
+                config=CrawlerRunConfig(cache_mode=CacheMode.BYPASS, js_code="return 1", verbose=False),
+            )
+    assert result.success is True
+    extracted = json.loads(result.extracted_content or "[]")
+    assert len(extracted) == 2
+    assert extracted[0]["text"] == "One"
+    assert result.screenshot == "data:image/png;base64,aaaa"
+    assert (result.response_headers or {})["x-context-dev-credits-consumed"] == "1"
+    assert quota.success is False
+    assert quota.html == ""
+    assert classify_arun_failure(quota) == "KEYLESS_LIMIT_REACHED"
+    assert classify_arun_failure(refused) == "browser_option_refused"
+    assert route.call_count == 2

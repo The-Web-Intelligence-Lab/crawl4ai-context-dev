@@ -8,12 +8,13 @@ from .errors import (
     ContextDevTargetError,
     ContextDevUnsupportedRequestError,
 )
-from .strategy import ContextCrawlerStrategy
+from .strategy import ContextCrawlerStrategy, classify_arun_failure
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "AsyncContextScraper",
     "ContextCrawlerStrategy",
+    "classify_arun_failure",
     "ContextDevAPIError",
     "ContextDevConfigurationError",
     "ContextDevError",
