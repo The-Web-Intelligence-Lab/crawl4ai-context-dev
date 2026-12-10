@@ -7,6 +7,9 @@
 - Response headers include `x-context-dev-credits-consumed`.
 - Benchmark of four live sites in `docs/BENCHMARK.md`.
 
+### Changed
+- README, French README, and `docs/` rewritten to the same depth as `scrapy-context-dev`: quickstart, strategy options, auth table, `arun` failure rules, benchmark, troubleshooting, privacy.
+
 ### Fixed
 - API error strings include `error_code`. Crawl4AI 0.9.6 catches strategy exceptions and returns `success=False` with empty HTML, so the code has to survive `str(exc)`.
 
