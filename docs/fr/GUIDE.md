@@ -8,6 +8,14 @@ pip install "crawl4ai-context-dev @ git+https://github.com/The-Web-Intelligence-
 
 Le package n’est pas sur PyPI. L’installation de Crawl4AI apporte le paquet Python Playwright. Cette stratégie ne lance pas le navigateur. `playwright install` n’est pas requis pour `ContextCrawlerStrategy`.
 
+![Aide de crawl4ai-context](../assets/cli/crawl4ai-context-help.png)
+
+![crawl4ai-context doctor](../assets/cli/crawl4ai-context-doctor.png)
+
+![crawl4ai-context capabilities](../assets/cli/crawl4ai-context-capabilities.png)
+
+![crawl4ai-context auth status](../assets/cli/crawl4ai-context-auth-status.png)
+
 ## Brancher la stratégie
 
 ```python

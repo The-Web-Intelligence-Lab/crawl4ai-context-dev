@@ -26,6 +26,14 @@ crawl4ai-context test --mode anonymous --json
 crawl4ai-context scrape https://quotes.toscrape.com/js/ --screenshot --mode auto --json
 ```
 
+![crawl4ai-context --help](assets/cli/crawl4ai-context-help.png)
+
+![crawl4ai-context doctor](assets/cli/crawl4ai-context-doctor.png)
+
+![crawl4ai-context capabilities](assets/cli/crawl4ai-context-capabilities.png)
+
+![crawl4ai-context auth status](assets/cli/crawl4ai-context-auth-status.png)
+
 `--json` prints one object. A quota error is `{"ok": false, "empty_page": false, "error_code": "KEYLESS_LIMIT_REACHED"}` and exit `1`. `arun()` does not use these exit codes. Crawl4AI catches the same errors and returns `success=False`. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## Exit codes

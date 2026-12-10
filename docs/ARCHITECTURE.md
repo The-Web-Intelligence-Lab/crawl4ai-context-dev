@@ -1,5 +1,11 @@
 # Architecture, HTTP semantics, and benchmark
 
+`crawl4ai-context capabilities` lists what this flow sends. `doctor` checks the local install before any request.
+
+![crawl4ai-context capabilities](assets/cli/crawl4ai-context-capabilities.png)
+
+![crawl4ai-context doctor](assets/cli/crawl4ai-context-doctor.png)
+
 ## Request flow
 
 ```mermaid

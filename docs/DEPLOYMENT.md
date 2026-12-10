@@ -10,6 +10,10 @@ crawl4ai-context scrape https://example.com --mode api_key
 
 `ContextCrawlerStrategy` does not start Playwright. Installing Crawl4AI still downloads its Python dependencies, including Playwright's package. You do not need `playwright install` for this strategy.
 
+`crawl4ai-context doctor` checks that install and whether a key is configured, without printing it.
+
+![crawl4ai-context doctor](assets/cli/crawl4ai-context-doctor.png)
+
 Do not print the API key in CI logs.
 
 ## What GitHub Actions runs

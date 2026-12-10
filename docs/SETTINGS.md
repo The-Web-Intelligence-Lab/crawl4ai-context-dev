@@ -1,5 +1,9 @@
 # Strategy arguments and `arun` fields
 
+`crawl4ai-context capabilities` is the short list of formats behind these arguments. Markdown and CSS extraction stay inside `arun`, not in this list.
+
+![crawl4ai-context capabilities](assets/cli/crawl4ai-context-capabilities.png)
+
 ## `ContextCrawlerStrategy`
 
 | Argument | Default | Effect |

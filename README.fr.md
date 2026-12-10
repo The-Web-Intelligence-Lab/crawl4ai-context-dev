@@ -50,6 +50,12 @@ pip install "crawl4ai-context-dev @ git+https://github.com/The-Web-Intelligence-
 crawl4ai-context scrape https://quotes.toscrape.com/js/ --mode anonymous
 ```
 
+![Aide de crawl4ai-context](docs/assets/cli/crawl4ai-context-help.png)
+
+![crawl4ai-context doctor](docs/assets/cli/crawl4ai-context-doctor.png)
+
+![crawl4ai-context capabilities](docs/assets/cli/crawl4ai-context-capabilities.png)
+
 ```python
 import asyncio
 import json
@@ -95,7 +101,11 @@ export CONTEXT_DEV_API_KEY="ctxt_..."
 crawl4ai-context scrape https://quotes.toscrape.com/js/ --mode api_key
 ```
 
-Pas de login OAuth dans ce package. L’en-tête `x-context-dev-credits-consumed` porte l’entier renvoyé par Context.dev.
+Pas de login OAuth dans ce package. `crawl4ai-context auth status` indique si une clé est présente, sans l’afficher.
+
+![crawl4ai-context auth status](docs/assets/cli/crawl4ai-context-auth-status.png)
+
+L’en-tête `x-context-dev-credits-consumed` porte l’entier renvoyé par Context.dev.
 
 | Mode | Identifiant | Lit `CONTEXT_DEV_API_KEY` ? | Après `401` / `402` |
 |---|---|---|---|

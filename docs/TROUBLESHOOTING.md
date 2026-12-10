@@ -4,7 +4,9 @@
 
 `result.success` is false and `result.html` is empty. Do not count quotes. Leave the VPN used for keyless testing, or set `CONTEXT_DEV_API_KEY` and `auth_mode="api_key"`.
 
-The CLI exits 1 with the same message. `arun` does not exit. It returns the failed result.
+The CLI exits 1 with the same message. `arun` does not exit. It returns the failed result. `crawl4ai-context auth status` shows whether a key is visible to the process, without printing it.
+
+![crawl4ai-context auth status](assets/cli/crawl4ai-context-auth-status.png)
 
 ## `browser_option_refused`
 
