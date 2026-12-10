@@ -145,6 +145,18 @@ Crawl4AI also flags pages under about 5 KB with fewer than 50 visible characters
 
 ---
 
+## CLI captures
+
+Local run of `crawl4ai-context` 0.1.2. No API key was set in that shell, and none is shown.
+
+![crawl4ai-context --help](docs/assets/cli/crawl4ai-context-help.png)
+
+![crawl4ai-context doctor](docs/assets/cli/crawl4ai-context-doctor.png)
+
+![crawl4ai-context capabilities](docs/assets/cli/crawl4ai-context-capabilities.png)
+
+![crawl4ai-context auth status](docs/assets/cli/crawl4ai-context-auth-status.png)
+
 ## Documentation
 
 - [CLI](docs/CLI.md) — `crawl4ai-context scrape`, exit codes, flags.
