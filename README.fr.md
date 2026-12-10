@@ -26,6 +26,9 @@
 
 ---
 
+> **Context.dev soutient ces travaux** à travers son programme d'ambassadeur. Ces outils appellent Context.dev quand une page a besoin d'un navigateur rendu, de Markdown ou d'une extraction structurée. Les nouveaux comptes Context.dev ont **25 % de réduction pendant 6 mois** avec le code `DAVIS25OFF` ou [ce lien](https://link.context.dev/davis-jerry).
+
+
 > **Projet communautaire indépendant.** `crawl4ai-context-dev` est un package open source de **Web Intelligence Lab**. Il n’est pas maintenu par Context.dev ni par Crawl4AI. Crawl4AI Cloud est un produit hébergé distinct. Ce package ne modifie pas le cœur de Crawl4AI et ne parle pas au nom de ce cloud. Le mainteneur (Jerry Davis NDJANA MENGUE) est ambassadeur Context.dev.
 
 Le package n’est pas encore sur PyPI. Installez-le depuis GitHub.

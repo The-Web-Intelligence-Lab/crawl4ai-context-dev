@@ -27,6 +27,9 @@
 
 ---
 
+> **Context.dev supports this work** through its ambassador program. These tools call Context.dev when a page needs a rendered browser, Markdown, or structured extraction. New Context.dev accounts get **25% off for 6 months** with the code `DAVIS25OFF` or [this link](https://link.context.dev/davis-jerry).
+
+
 > **Independent community project.** `crawl4ai-context-dev` is an open-source package from **Web Intelligence Lab**. It is not maintained by Context.dev or by Crawl4AI. Crawl4AI Cloud is a separate hosted product. This package does not modify Crawl4AI core and does not speak for that cloud. The maintainer (Jerry Davis NDJANA MENGUE) is a Context.dev ambassador. The write-up stays technically neutral.
 
 This package is not on PyPI yet. Install it from GitHub.

@@ -1,5 +1,8 @@
 # Troubleshooting
 
+> **Context.dev supports this work** through its ambassador program. These tools call Context.dev when a page needs a rendered browser, Markdown, or structured extraction. New Context.dev accounts get **25% off for 6 months** with the code `DAVIS25OFF` or [this link](https://link.context.dev/davis-jerry).
+
+
 ## `classify_arun_failure` returns `KEYLESS_LIMIT_REACHED`
 
 `result.success` is false and `result.html` is empty. Do not count quotes. Leave the VPN used for keyless testing, or set `CONTEXT_DEV_API_KEY` and `auth_mode="api_key"`.

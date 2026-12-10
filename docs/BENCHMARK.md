@@ -1,5 +1,8 @@
 # Host-pipeline benchmark — 2026-12-10
 
+> **Context.dev supports this work** through its ambassador program. These tools call Context.dev when a page needs a rendered browser, Markdown, or structured extraction. New Context.dev accounts get **25% off for 6 months** with the code `DAVIS25OFF` or [this link](https://link.context.dev/davis-jerry).
+
+
 Measured with Crawl4AI `0.9.6` and `crawl4ai-context-dev` `0.1.1`. Each row is `AsyncWebCrawler.arun()` with `ContextCrawlerStrategy`, `CacheMode.BYPASS`, and a CSS extraction schema for `div.quote`. No Playwright browser was started. Authenticated calls billed **1 credit** each, including the screenshot on the JavaScript quotes page.
 
 | URL | Success | Extracted quotes | Markdown chars | HTML chars | Screenshot | Credits | Time |
