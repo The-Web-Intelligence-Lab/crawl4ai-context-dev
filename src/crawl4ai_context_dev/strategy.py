@@ -46,7 +46,7 @@ class ContextCrawlerStrategy(AsyncCrawlerStrategy):
             base_url=base_url,
             timeout=timeout,
             block_private_urls=block_private_urls,
-            user_agent="crawl4ai-context-dev/0.1.1",
+            user_agent="crawl4ai-context-dev/0.1.2",
         )
         self._user_agent_ignored = False
 

@@ -48,7 +48,10 @@ This package is not on PyPI yet. Install it from GitHub.
 
 ```bash
 pip install "crawl4ai-context-dev @ git+https://github.com/The-Web-Intelligence-Lab/crawl4ai-context-dev.git"
-crawl4ai-context scrape https://quotes.toscrape.com/js/ --mode anonymous
+crawl4ai-context doctor
+crawl4ai-context capabilities
+crawl4ai-context test --mode anonymous --json
+crawl4ai-context scrape https://quotes.toscrape.com/js/ --mode anonymous --json
 ```
 
 > **Keyless note.** Anonymous access follows Context.dev's IP, VPN, and daily quota rules (`KEYLESS_UNAVAILABLE`, `KEYLESS_LIMIT_REACHED`). Switch with `CONTEXT_DEV_API_KEY` and `--mode api_key`.
@@ -114,7 +117,7 @@ crawl4ai-context scrape https://quotes.toscrape.com/js/ --mode api_key
 
 Or `ContextCrawlerStrategy(auth_mode="api_key", api_key=...)`.
 
-This package does not ship an OAuth browser login. Authenticated use is an API key. The header `x-context-dev-credits-consumed` is the integer Context.dev reported.
+This package does not ship an OAuth browser login. That command stays `scrapy-context auth login`. Here, `crawl4ai-context auth set-key` stores an API key in the OS keyring (`pip install 'crawl4ai-context-dev[auth]'`). `auto` and `api_key` read it when `CONTEXT_DEV_API_KEY` is unset. The CLI never prints the key. The header `x-context-dev-credits-consumed` is the integer Context.dev reported.
 
 | Mode | Credential | Reads `CONTEXT_DEV_API_KEY`? | After `401` / `402` |
 |---|---|---|---|

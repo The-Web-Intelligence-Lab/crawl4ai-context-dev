@@ -1,20 +1,32 @@
 # CLI — `crawl4ai-context`
 
-The CLI renders one URL through `ContextCrawlerStrategy` and prints sizes. It does not run Crawl4AI's Markdown or CSS extraction. Use `arun` for that. It does not log in with OAuth.
+Local commands for the Crawl4AI strategy. They render through Context.dev and print counts. Crawl4AI Markdown and CSS extraction stay on `arun`. OAuth PKCE login remains `scrapy-context auth login`.
 
 ## Commands
 
 | Command | What it does | Credits |
 |---|---|---|
-| `crawl4ai-context --version` | Print `0.1.1` | 0 |
-| `crawl4ai-context scrape URL [--mode anonymous\|api_key\|auto]` | Render HTML. Prints final URL, HTML size, and the synthetic-status header. | 0 keyless. 1 when the call is authenticated and succeeds. |
+| `crawl4ai-context --version` / `version` | Print the package version | 0 |
+| `crawl4ai-context doctor [--json]` | Python, Crawl4AI, httpx, whether an env key or a stored key exists. Never prints the key. | 0 |
+| `crawl4ai-context capabilities [--json]` | HTML and screenshot flags this package sends | 0 |
+| `crawl4ai-context test [--url URL] [--screenshot] [--mode MODE] [--json]` | One render. Default URL `https://example.com`. | 0 keyless. 1 if authenticated and the render succeeds. |
+| `crawl4ai-context scrape URL [--screenshot] [--mode MODE] [--json]` | Same render, URL is required | Same |
+| `crawl4ai-context auth status [--json]` | Env key set? Stored key set? | 0 |
+| `crawl4ai-context auth set-key` | Hidden prompt into the OS keyring. Needs `pip install 'crawl4ai-context-dev[auth]'`. | 0 |
+| `crawl4ai-context auth remove-key` | Deletes that stored key | 0 |
+
+`auto` and `api_key` read, in order: the `api_key` argument, `CONTEXT_DEV_API_KEY`, then the key stored by `auth set-key`. `anonymous` reads none of them.
 
 ## Examples
 
 ```bash
-crawl4ai-context scrape https://example.com --mode anonymous
-crawl4ai-context scrape https://quotes.toscrape.com/js/ --mode auto
+crawl4ai-context doctor --json
+crawl4ai-context capabilities
+crawl4ai-context test --mode anonymous --json
+crawl4ai-context scrape https://quotes.toscrape.com/js/ --screenshot --mode auto --json
 ```
+
+`--json` prints one object. A quota error is `{"ok": false, "empty_page": false, "error_code": "KEYLESS_LIMIT_REACHED"}` and exit `1`. `arun()` does not use these exit codes. Crawl4AI catches the same errors and returns `success=False`. See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## Exit codes
 

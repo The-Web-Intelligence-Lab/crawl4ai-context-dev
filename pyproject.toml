@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "crawl4ai-context-dev"
-version = "0.1.1"
+version = "0.1.2"
 description = "Independent Crawl4AI strategy for Context.dev (keyless and API key)"
 readme = "README.md"
 license = "Apache-2.0"
@@ -21,6 +21,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Typing :: Typed",
 ]
+
+[project.optional-dependencies]
+auth = ["keyring>=25"]
 
 [project.scripts]
 crawl4ai-context = "crawl4ai_context_dev.cli:main"
