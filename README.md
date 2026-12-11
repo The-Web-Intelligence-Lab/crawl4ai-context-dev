@@ -1,3 +1,5 @@
+# crawl4ai-context-dev
+
 <p align="center">
   <img src="docs/assets/banner.svg" alt="crawl4ai-context-dev — Context.dev strategy for Crawl4AI" width="100%" />
 </p>
@@ -13,8 +15,12 @@
 </p>
 
 <p align="center">
-  <strong>Give Crawl4AI a rendered page without starting Playwright. Context.dev fetches the DOM. Crawl4AI still builds Markdown and runs your CSS extraction.</strong>
+  <strong>Give Crawl4AI rendered HTML without launching its local Playwright browser.</strong>
 </p>
+
+Crawl4AI users may need JavaScript-rendered pages but not want to install or operate a local browser for every deployment. `crawl4ai-context-dev` supplies rendered HTML through [Context.dev](https://www.context.dev/), a hosted web extraction API, while Crawl4AI continues to build Markdown and run its extraction strategies.
+
+This is an independent Web Intelligence Lab package, not an official Crawl4AI or Context.dev project. The current repository release is `0.1.2`; it is not published on PyPI yet.
 
 <p align="center">
   <a href="#-60-second-quickstart-zero-account">Quickstart</a> ·
@@ -26,9 +32,6 @@
 </p>
 
 ---
-
-> **Context.dev supports this work** through its ambassador program. These tools call Context.dev when a page needs a rendered browser, Markdown, or structured extraction. New Context.dev accounts get **25% off for 6 months** with the code `DAVIS25OFF` or [this link](https://link.context.dev/davis-jerry).
-
 
 > **Independent community project.** `crawl4ai-context-dev` is an open-source package from **Web Intelligence Lab**. It is not maintained by Context.dev or by Crawl4AI. Crawl4AI Cloud is a separate hosted product. This package does not modify Crawl4AI core and does not speak for that cloud. The maintainer (Jerry Davis NDJANA MENGUE) is a Context.dev ambassador. The write-up stays technically neutral.
 
@@ -44,6 +47,10 @@ This package is not on PyPI yet. Install it from GitHub.
 - **API key when keyless is exhausted.** `api_key` or `auto`. An authenticated failure is raised. It is not rewritten as an anonymous retry.
 - **Honest status.** `status_code` is a synthetic `200`. The header `x-context-dev-status-is-synthetic: true` says the target status is unknown. A requested `user_agent` is not sent to the target. The header `x-context-dev-user-agent-ignored: true` records that.
 - **Quota is not an empty extraction.** Crawl4AI 0.9.6 catches strategy exceptions and returns `success=False` with `html=""`. `classify_arun_failure(result)` reads that text and returns `KEYLESS_LIMIT_REACHED` or `browser_option_refused`. An extraction list of length 0 on `success=True` is a real miss for that schema.
+
+## Evidence and boundaries
+
+On `https://quotes.toscrape.com/js/`, the repository's recorded 2026-12-10 comparison found **10** extracted quotes with the Context strategy. Other pages returned successful responses with zero quotes when the schema did not match them. The result demonstrates the rendering path, not universal success. The strategy does not provide local Playwright actions, `js_code`, iframe walking, or network-log capture.
 
 ---
 
@@ -171,6 +178,10 @@ Local run of `crawl4ai-context` 0.1.2. No API key was set in that shell, and non
 ![crawl4ai-context auth status](docs/assets/cli/crawl4ai-context-auth-status.png)
 
 ## Documentation
+
+## Ambassador disclosure
+
+The maintainer is a Context.dev ambassador and may receive compensation or account benefits from qualifying referrals. New Context.dev accounts may receive 25% off for six months with code `DAVIS25OFF` or [this referral link](https://link.context.dev/davis-jerry). This does not imply official Context.dev or Crawl4AI maintenance.
 
 - [CLI](docs/CLI.md) — `crawl4ai-context scrape`, exit codes, flags.
 - [Strategy and result fields](docs/SETTINGS.md) — constructor, config flags that are honored or refused.

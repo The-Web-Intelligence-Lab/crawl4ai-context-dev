@@ -1,3 +1,5 @@
+# crawl4ai-context-dev
+
 <p align="center">
   <img src="docs/assets/banner.svg" alt="crawl4ai-context-dev — stratégie Context.dev pour Crawl4AI" width="100%" />
 </p>
@@ -13,8 +15,12 @@
 </p>
 
 <p align="center">
-  <strong>Donnez à Crawl4AI une page rendue sans lancer Playwright. Context.dev fournit le DOM. Crawl4AI produit le Markdown et l’extraction CSS.</strong>
+  <strong>Donnez à Crawl4AI du HTML rendu sans lancer le navigateur Playwright local.</strong>
 </p>
+
+Les utilisateurs de Crawl4AI peuvent avoir besoin de pages JavaScript sans vouloir installer ni opérer un navigateur local dans chaque déploiement. `crawl4ai-context-dev` fournit le HTML rendu via [Context.dev](https://www.context.dev/), une API hébergée d'extraction Web, tandis que Crawl4AI produit le Markdown et exécute ses stratégies d'extraction.
+
+Il s'agit d'un package indépendant de Web Intelligence Lab, et non d'un projet officiel de Crawl4AI ou Context.dev. La version du dépôt est `0.1.2` et le package n'est pas encore publié sur PyPI.
 
 <p align="center">
   <a href="README.md">English README</a> ·
@@ -25,9 +31,6 @@
 </p>
 
 ---
-
-> **Context.dev soutient ces travaux** à travers son programme d'ambassadeur. Ces outils appellent Context.dev quand une page a besoin d'un navigateur rendu, de Markdown ou d'une extraction structurée. Les nouveaux comptes Context.dev ont **25 % de réduction pendant 6 mois** avec le code `DAVIS25OFF` ou [ce lien](https://link.context.dev/davis-jerry).
-
 
 > **Projet communautaire indépendant.** `crawl4ai-context-dev` est un package open source de **Web Intelligence Lab**. Il n’est pas maintenu par Context.dev ni par Crawl4AI. Crawl4AI Cloud est un produit hébergé distinct. Ce package ne modifie pas le cœur de Crawl4AI et ne parle pas au nom de ce cloud. Le mainteneur (Jerry Davis NDJANA MENGUE) est ambassadeur Context.dev.
 
@@ -43,6 +46,10 @@ Le package n’est pas encore sur PyPI. Installez-le depuis GitHub.
 - **Clé API ensuite.** `api_key` ou `auto`. Pas de repli anonyme après un échec authentifié.
 - **Statut honnête.** `status_code` 200 est synthétique (`x-context-dev-status-is-synthetic: true`). Un `user_agent` demandé n’est pas envoyé au site (`x-context-dev-user-agent-ignored: true`).
 - **Le quota n’est pas une extraction vide.** Crawl4AI 0.9.6 attrape l’exception et renvoie `success=False` avec `html=""`. `classify_arun_failure(result)` retrouve `KEYLESS_LIMIT_REACHED` ou `browser_option_refused`. Une liste d’extraction de longueur 0 avec `success=True` est un vrai raté de schéma.
+
+## Preuve et limites
+
+Sur `https://quotes.toscrape.com/js/`, la comparaison enregistrée le 2026-12-10 trouve **10** citations avec la stratégie Context. D'autres pages ont répondu avec succès mais zéro citation lorsque le schéma ne correspondait pas. La stratégie ne fournit pas les actions Playwright locales, `js_code`, le parcours des iframes ou la capture des journaux réseau.
 
 ---
 
