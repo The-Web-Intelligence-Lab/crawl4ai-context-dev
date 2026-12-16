@@ -20,10 +20,10 @@
 
 Crawl4AI users may need JavaScript-rendered pages but not want to install or operate a local browser for every deployment. `crawl4ai-context-dev` supplies rendered HTML through [Context.dev](https://www.context.dev/), a hosted web extraction API, while Crawl4AI continues to build Markdown and run its extraction strategies.
 
-This is an independent Web Intelligence Lab package, not an official Crawl4AI or Context.dev project. The current repository release is `0.1.2`; it is not published on PyPI yet.
+This is an independent Web Intelligence Lab package, not an official Crawl4AI or Context.dev project. The current repository release is `0.1.3`; it is not published on PyPI yet.
 
 <p align="center">
-  <a href="#-60-second-quickstart-zero-account">Quickstart</a> ·
+  <a href="#60-second-quickstart-zero-account">Quickstart</a> ·
   <a href="docs/CLI.md">CLI</a> ·
   <a href="docs/SETTINGS.md">Strategy &amp; result fields</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture &amp; benchmark</a> ·
@@ -114,7 +114,10 @@ Set `CacheMode.BYPASS` while you are measuring. Crawl4AI's default cache can rep
 
 ### Option 2 — Screenshot on the same call
 
+Screenshots require an API key. Set `CONTEXT_DEV_API_KEY` and replace the strategy and config in Option 1 before creating the crawler.
+
 ```python
+strategy = ContextCrawlerStrategy(auth_mode="api_key")
 config = CrawlerRunConfig(cache_mode=CacheMode.BYPASS, screenshot=True, verbose=False)
 ```
 

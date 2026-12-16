@@ -7,6 +7,8 @@
 
 ![crawl4ai-context capabilities](assets/cli/crawl4ai-context-capabilities.png)
 
+The strategy calls [`POST /v1/web/scrape`](https://docs.context.dev/scrape/overview) directly through HTTPX. It does not require the Context.dev Python SDK. [Keyless access](https://docs.context.dev/keyless) covers rendered HTML. Screenshots require an API key. With `auto`, a missing key leaves the request anonymous.
+
 ## `ContextCrawlerStrategy`
 
 | Argument | Default | Effect |

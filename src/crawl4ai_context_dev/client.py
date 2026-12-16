@@ -112,7 +112,7 @@ class AsyncContextScraper:
         timeout: float = DEFAULT_TIMEOUT,
         max_retries: int = 2,
         block_private_urls: bool = True,
-        user_agent: str = "crawl4ai-context-dev/0.1.2",
+        user_agent: str = "crawl4ai-context-dev/0.1.3",
         keyring_service: str = "crawl4ai-context-dev",
         http_client: httpx.AsyncClient | None = None,
     ) -> None:

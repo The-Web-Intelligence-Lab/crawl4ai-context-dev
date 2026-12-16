@@ -20,7 +20,7 @@
 
 Les utilisateurs de Crawl4AI peuvent avoir besoin de pages JavaScript sans vouloir installer ni opérer un navigateur local dans chaque déploiement. `crawl4ai-context-dev` fournit le HTML rendu via [Context.dev](https://www.context.dev/), une API hébergée d'extraction Web, tandis que Crawl4AI produit le Markdown et exécute ses stratégies d'extraction.
 
-Il s'agit d'un package indépendant de Web Intelligence Lab, et non d'un projet officiel de Crawl4AI ou Context.dev. La version du dépôt est `0.1.2` et le package n'est pas encore publié sur PyPI.
+Il s'agit d'un package indépendant de Web Intelligence Lab, et non d'un projet officiel de Crawl4AI ou Context.dev. La version du dépôt est `0.1.3` et le package n'est pas encore publié sur PyPI.
 
 <p align="center">
   <a href="README.md">English README</a> ·

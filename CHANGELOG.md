@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.3] - 2026-12-16
+### Changed
+- Correct the screenshot example and CLI tests to use an API key. Anonymous HTML extraction remains available.
+- Document the hosted rendering strategy, local extraction boundaries and benchmark results in English and French.
+
 ## [0.1.2] - 2026-12-10
 ### Added
 - `crawl4ai-context` commands `version`, `doctor`, `capabilities`, `test`, `scrape` (`--screenshot`), and `auth status|set-key|remove-key`.

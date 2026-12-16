@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "crawl4ai-context-dev"
-version = "0.1.2"
+version = "0.1.3"
 description = "Give Crawl4AI rendered HTML without launching local Playwright, with keyless or API-key authentication"
 readme = "README.md"
 license = "Apache-2.0"
