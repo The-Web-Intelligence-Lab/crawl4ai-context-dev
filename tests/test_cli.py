@@ -21,16 +21,23 @@ def test_doctor_and_capabilities_json(capsys: pytest.CaptureFixture[str]) -> Non
     assert names == ["html", "screenshot"]
 
 
-def test_scrape_json_screenshot_flag_and_quota(capsys: pytest.CaptureFixture[str]) -> None:
+def test_scrape_json_screenshot_flag_and_quota(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("CONTEXT_DEV_API_KEY", "mock-only")
     html = "<html><body><p>" + ("catalog " * 20) + "</p></body></html>"
 
     def _handler(req: httpx.Request) -> httpx.Response:
         payload = json.loads(req.content)
         if str(payload["url"]).endswith("/quota"):
+            assert "Authorization" not in req.headers
+            assert payload["formats"]["html"] is True
+            assert payload["formats"]["screenshot"] is False
             return httpx.Response(
                 429,
                 json={"error_code": "KEYLESS_LIMIT_REACHED", "message": "quota", "request_id": "req-q"},
             )
+        assert req.headers["Authorization"] == "Bearer mock-only"
         assert payload["formats"]["screenshot"] is True
         return httpx.Response(
             200,
@@ -45,7 +52,7 @@ def test_scrape_json_screenshot_flag_and_quota(capsys: pytest.CaptureFixture[str
 
     with respx.mock:
         respx.post(SCRAPE_URL).mock(side_effect=_handler)
-        code = main(["scrape", "https://example.com/page", "--mode", "anonymous", "--screenshot", "--json"])
+        code = main(["scrape", "https://example.com/page", "--mode", "api_key", "--screenshot", "--json"])
         ok = json.loads(capsys.readouterr().out)
         assert code == 0
         assert ok["screenshot"] is True

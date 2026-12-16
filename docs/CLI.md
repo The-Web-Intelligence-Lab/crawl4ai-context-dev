@@ -26,7 +26,8 @@ Local commands for the Crawl4AI strategy. They render through Context.dev and pr
 crawl4ai-context doctor --json
 crawl4ai-context capabilities
 crawl4ai-context test --mode anonymous --json
-crawl4ai-context scrape https://quotes.toscrape.com/js/ --screenshot --mode auto --json
+# Set CONTEXT_DEV_API_KEY first. Screenshots require authentication.
+crawl4ai-context scrape https://quotes.toscrape.com/js/ --screenshot --mode api_key --json
 ```
 
 ![crawl4ai-context --help](assets/cli/crawl4ai-context-help.png)

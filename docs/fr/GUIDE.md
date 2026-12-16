@@ -48,4 +48,4 @@ export CONTEXT_DEV_API_KEY="ctxt_..."
 
 ## Screenshot
 
-`CrawlerRunConfig(screenshot=True)` demande une capture à Context.dev, pas à Playwright. Le résultat est une URL `data:image/png;base64,...` dans `result.screenshot`. Sur le banc du 2026-12-10, cet appel est resté à 1 crédit.
+Pour obtenir une capture, définissez `CONTEXT_DEV_API_KEY` et utilisez `ContextCrawlerStrategy(auth_mode="api_key")` avec `CrawlerRunConfig(screenshot=True)`. Context.dev renvoie la capture dans `result.screenshot` sous forme d’URL `data:image/png;base64,...`. Lors de l’essai du 10 décembre 2026, cet appel a coûté 1 crédit.

@@ -10,7 +10,7 @@ from .errors import (
 )
 from .strategy import ContextCrawlerStrategy, classify_arun_failure
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __all__ = [
     "AsyncContextScraper",
     "ContextCrawlerStrategy",
